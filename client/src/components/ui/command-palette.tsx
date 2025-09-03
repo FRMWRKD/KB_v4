@@ -27,6 +27,7 @@ const getItemIcon = (type: KnowledgeBaseItem['type']) => {
 export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPaletteProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [hoveredItem, setHoveredItem] = useState<any>(null);
 
   // Get all searchable items
   const allItems = shows.flatMap(show => 
@@ -99,7 +100,8 @@ export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPale
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0 max-w-2xl bg-white border border-gray-200 shadow-lg" data-testid="command-palette">
+      <DialogContent className="p-0 max-w-4xl bg-white border border-gray-200 shadow-lg flex" data-testid="command-palette">
+        <div className="flex-1">
         <DialogTitle className="sr-only">Search Documentation</DialogTitle>
         <DialogDescription className="sr-only">
           Search through all documentation articles, workflows, and videos
@@ -126,11 +128,13 @@ export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPale
         {/* Ask AI Section */}
         {searchQuery && (
           <div className="px-4 py-3 border-b border-gray-200">
-            <button className="flex items-center space-x-2 text-sm text-gray-700 hover:text-blue-600">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              <span>Ask AI about "{searchQuery}"</span>
+            <button className="flex items-center space-x-2 text-sm text-gray-700 hover:text-blue-600 w-full text-left p-2 rounded hover:bg-blue-50">
+              <div className="w-4 h-4 bg-gradient-to-r from-purple-500 to-blue-500 rounded flex items-center justify-center">
+                <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              </div>
+              <span className="font-medium">Ask AI about "{searchQuery}"</span>
             </button>
           </div>
         )}
@@ -175,6 +179,8 @@ export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPale
                         onItemSelect(item.showId, item.id);
                         onOpenChange(false);
                       }}
+                      onMouseEnter={() => setHoveredItem(item)}
+                      onMouseLeave={() => setHoveredItem(null)}
                       className={cn(
                         "w-full text-left p-2 rounded transition-colors hover:bg-gray-50",
                         index === selectedIndex && "bg-gray-50"
@@ -220,6 +226,59 @@ export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPale
             Open in new tab
           </button>
         </div>
+        </div>
+        
+        {/* Preview Panel */}
+        {hoveredItem && (
+          <div className="w-80 border-l border-gray-200 bg-gray-50 p-4">
+            <div className="text-xs text-gray-500 mb-2">{hoveredItem.showName} &gt; {hoveredItem.sectionName}</div>
+            <h3 className="font-medium text-gray-900 mb-3">{hoveredItem.title}</h3>
+            <p className="text-sm text-gray-600 mb-4">{hoveredItem.description}</p>
+            
+            {hoveredItem.type === 'Workflow' && (
+              <div className="bg-white rounded p-3 border">
+                <h4 className="font-medium text-gray-900 mb-2 text-sm">Preview</h4>
+                <div className="space-y-2">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center">
+                      <span className="text-xs text-blue-600 font-medium">1</span>
+                    </div>
+                    <span className="text-xs text-gray-600">Camera positioning setup</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center">
+                      <span className="text-xs text-blue-600 font-medium">2</span>
+                    </div>
+                    <span className="text-xs text-gray-600">Audio equipment configuration</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-5 h-5 bg-gray-100 rounded-full flex items-center justify-center">
+                      <span className="text-xs text-gray-500 font-medium">3</span>
+                    </div>
+                    <span className="text-xs text-gray-500">Lighting setup...</span>
+                  </div>
+                </div>
+              </div>
+            )}
+            
+            {hoveredItem.type === 'Article' && (
+              <div className="bg-white rounded p-3 border">
+                <h4 className="font-medium text-gray-900 mb-2 text-sm">Article contents</h4>
+                <div className="text-xs text-gray-600 space-y-1">
+                  <p>• Professional camera setup guidelines</p>
+                  <p>• Equipment requirements and specifications</p>
+                  <p>• Best practices for video recording</p>
+                  <p className="text-gray-500">...and more</p>
+                </div>
+              </div>
+            )}
+            
+            <div className="mt-4 flex items-center justify-between">
+              <span className="text-xs text-gray-500">{hoveredItem.readTime}</span>
+              <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">{hoveredItem.type}</span>
+            </div>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );
