@@ -30,7 +30,7 @@ export default function Home() {
         }}
       />
 
-      <div className="flex pt-14">
+      <div className="flex pt-14 max-w-screen-2xl mx-auto">
         <Sidebar
           show={selectedShow}
           selectedItem={selectedItem}

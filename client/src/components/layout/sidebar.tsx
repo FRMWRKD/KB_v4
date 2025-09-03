@@ -35,7 +35,7 @@ export function Sidebar({ show, selectedItem, isOpen, breadcrumb, onItemSelect }
   if (!show) {
     return (
       <aside className={cn(
-        "sidebar w-72 bg-card border-r border-border h-screen sticky top-14 overflow-y-auto",
+        "sidebar w-64 bg-card border-r border-border h-screen sticky top-14 overflow-y-auto",
         isOpen && "open"
       )}>
         <div className="p-4">
@@ -49,7 +49,7 @@ export function Sidebar({ show, selectedItem, isOpen, breadcrumb, onItemSelect }
 
   return (
     <aside className={cn(
-      "sidebar w-72 bg-card border-r border-border h-screen sticky top-14 overflow-y-auto",
+      "sidebar w-64 bg-card border-r border-border h-screen sticky top-14 overflow-y-auto",
       isOpen && "open"
     )}>
       <div className="p-4">

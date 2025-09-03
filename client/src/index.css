@@ -143,12 +143,12 @@
 
 /* Command Palette Backdrop */
 .command-palette-backdrop {
-  backdrop-filter: blur(8px);
-  background-color: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .dark .command-palette-backdrop {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.2);
 }
 
 @media (max-width: 768px) {
