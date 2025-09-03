@@ -51,6 +51,30 @@ export function MainContent({ item, relatedArticles }: MainContentProps) {
         {/* Step Counter for workflow content */}
         {isWorkflow && <StepCounter showSteps={true} />}
 
+        {/* Embedded Content */}
+        {isWorkflow && (
+          <div className="mb-8">
+            <div style={{
+              position: 'relative',
+              height: 0,
+              width: '100%',
+              overflow: 'hidden',
+              zIndex: 99999,
+              boxSizing: 'border-box',
+              paddingBottom: 'calc(55.07921715% + 32px)'
+            }}>
+              <iframe 
+                src="https://www.guidejar.com/embed/eaed76a1-9526-43a1-8769-b139e73419a1?type=1&controls=on" 
+                width="100%" 
+                height="100%" 
+                style={{position: 'absolute', inset: 0}} 
+                allowFullScreen 
+                frameBorder="0"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Main Article Content */}
         <article className="prose max-w-none mb-12">
           <h2 className="text-xl font-medium text-gray-900 mb-6">Detailed Setup Instructions</h2>

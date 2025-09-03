@@ -53,14 +53,6 @@ export function Sidebar({ show, selectedItem, isOpen, breadcrumb, onItemSelect }
       isOpen && "open"
     )}>
       <div className="p-4">
-        {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6" data-testid="breadcrumb-navigation">
-          <span data-testid="breadcrumb-home">{breadcrumb.home}</span>
-          <ChevronRight className="h-3 w-3" />
-          <span data-testid="breadcrumb-section">{breadcrumb.section}</span>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-gray-900 font-medium" data-testid="breadcrumb-current">{breadcrumb.current}</span>
-        </nav>
 
         {/* Show Navigation */}
         <div className="space-y-2" data-testid="sidebar-content">
