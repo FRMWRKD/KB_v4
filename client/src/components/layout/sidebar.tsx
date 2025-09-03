@@ -54,12 +54,12 @@ export function Sidebar({ show, selectedItem, isOpen, breadcrumb, onItemSelect }
     )}>
       <div className="p-4">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-sm text-muted-foreground mb-6" data-testid="breadcrumb-navigation">
+        <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6" data-testid="breadcrumb-navigation">
           <span data-testid="breadcrumb-home">{breadcrumb.home}</span>
           <ChevronRight className="h-3 w-3" />
           <span data-testid="breadcrumb-section">{breadcrumb.section}</span>
           <ChevronRight className="h-3 w-3" />
-          <span className="text-foreground font-medium" data-testid="breadcrumb-current">{breadcrumb.current}</span>
+          <span className="text-gray-900 font-medium" data-testid="breadcrumb-current">{breadcrumb.current}</span>
         </nav>
 
         {/* Show Navigation */}
@@ -71,19 +71,19 @@ export function Sidebar({ show, selectedItem, isOpen, breadcrumb, onItemSelect }
               <div key={section.id} className="sidebar-section">
                 <button
                   onClick={() => toggleSection(section.id)}
-                  className="flex items-center justify-between w-full p-3 text-left font-medium text-foreground hover:bg-muted rounded-md transition-colors"
+                  className="flex items-center justify-between w-full py-2 px-1 text-left font-medium text-gray-900 hover:bg-gray-50 transition-colors"
                   data-testid={`button-section-${section.id}`}
                 >
-                  <span>{section.title}</span>
+                  <span className="text-sm">{section.title}</span>
                   {isExpanded ? (
-                    <ChevronDown className="h-3 w-3 transition-transform" />
+                    <ChevronDown className="h-3 w-3 text-gray-500" />
                   ) : (
-                    <ChevronRight className="h-3 w-3 transition-transform" />
+                    <ChevronRight className="h-3 w-3 text-gray-500" />
                   )}
                 </button>
                 
                 {isExpanded && (
-                  <div className="ml-4 mt-2 space-y-1">
+                  <div className="ml-3 mt-1 space-y-0.5">
                     {section.items.map((item) => (
                       <a
                         key={item.id}
@@ -93,10 +93,10 @@ export function Sidebar({ show, selectedItem, isOpen, breadcrumb, onItemSelect }
                           onItemSelect(item.id);
                         }}
                         className={cn(
-                          "sidebar-item block p-2 text-sm rounded-md pl-4 transition-colors",
+                          "sidebar-item block py-1.5 px-2 text-sm transition-colors",
                           selectedItem?.id === item.id
                             ? "active"
-                            : "text-muted-foreground hover:text-foreground"
+                            : "text-gray-600 hover:text-gray-900"
                         )}
                         data-testid={`link-item-${item.id}`}
                       >

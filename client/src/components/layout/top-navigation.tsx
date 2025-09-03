@@ -37,7 +37,7 @@ export function TopNavigation({
   }, []);
 
   return (
-    <nav className="bg-card border-b border-border h-14 flex items-center px-6 fixed top-0 left-0 right-0 z-50">
+    <nav className="bg-white border-b border-gray-200 h-14 flex items-center px-6 fixed top-0 left-0 right-0 z-50">
       <div className="flex items-center justify-between w-full max-w-7xl mx-auto">
         {/* Logo and Brand */}
         <div className="flex items-center space-x-3">
@@ -51,10 +51,10 @@ export function TopNavigation({
             <Menu className="h-4 w-4 text-muted-foreground" />
           </Button>
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <Video className="h-4 w-4 text-primary-foreground" />
+            <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+              <Video className="h-4 w-4 text-white" />
             </div>
-            <span className="font-semibold text-lg" data-testid="text-brand-name">ProductionDocs</span>
+            <span className="font-medium text-gray-900" data-testid="text-brand-name">ProductionDocs</span>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ export function TopNavigation({
             <a
               key={section}
               href="#"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
               data-testid={`link-${section.toLowerCase().replace(/\s+/g, '-')}`}
             >
               {section}
@@ -78,7 +78,7 @@ export function TopNavigation({
             onMouseLeave={() => setShowDropdown(false)}
           >
             <button 
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center space-x-1"
+              className="text-sm text-gray-900 hover:text-blue-600 transition-colors flex items-center space-x-1"
               data-testid="button-youtube-shows-dropdown"
             >
               <span>Shows</span>

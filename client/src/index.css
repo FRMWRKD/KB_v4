@@ -5,25 +5,25 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 98%);
-  --foreground: hsl(222, 16%, 13%);
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 15%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 16%, 13%);
+  --card-foreground: hsl(0, 0%, 15%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 16%, 13%);
-  --primary: hsl(221, 83%, 53%);
-  --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(210, 40%, 95%);
-  --secondary-foreground: hsl(222, 16%, 13%);
-  --muted: hsl(210, 40%, 96%);
-  --muted-foreground: hsl(215, 16%, 47%);
-  --accent: hsl(142, 76%, 36%);
-  --accent-foreground: hsl(0, 0%, 98%);
+  --popover-foreground: hsl(0, 0%, 15%);
+  --primary: hsl(217, 91%, 60%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 96%);
+  --secondary-foreground: hsl(0, 0%, 15%);
+  --muted: hsl(0, 0%, 96%);
+  --muted-foreground: hsl(0, 0%, 45%);
+  --accent: hsl(217, 91%, 60%);
+  --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --border: hsl(214, 32%, 91%);
-  --input: hsl(214, 32%, 91%);
-  --ring: hsl(221, 83%, 53%);
+  --border: hsl(0, 0%, 89%);
+  --input: hsl(0, 0%, 89%);
+  --ring: hsl(217, 91%, 60%);
   --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
   --chart-2: hsl(159.7826, 100%, 36.0784%);
   --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
@@ -120,13 +120,14 @@
 }
 
 .sidebar-item:hover {
-  background-color: hsl(210, 40%, 96%);
+  background-color: hsl(0, 0%, 96%);
 }
 
 .sidebar-item.active {
-  background-color: hsl(221, 83%, 53%, 0.1);
-  border-left: 3px solid hsl(221, 83%, 53%);
-  color: hsl(221, 83%, 53%);
+  background-color: hsl(217, 91%, 60%, 0.08);
+  border-left: 2px solid hsl(217, 91%, 60%);
+  color: hsl(217, 91%, 60%);
+  font-weight: 500;
 }
 
 .step-counter {

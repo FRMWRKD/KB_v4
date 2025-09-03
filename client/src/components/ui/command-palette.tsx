@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Search, FileText, Video, Workflow, Book } from 'lucide-react';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -97,17 +97,20 @@ export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPale
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <div className="fixed inset-0 z-50 command-palette-backdrop" />
-      <DialogContent className="p-0 max-w-2xl bg-background/95 backdrop-blur-sm border border-border/50 shadow-2xl relative z-50" data-testid="command-palette">
+      <DialogContent className="p-0 max-w-2xl bg-background border border-border shadow-lg" data-testid="command-palette">
+        <DialogTitle className="sr-only">Search Documentation</DialogTitle>
+        <DialogDescription className="sr-only">
+          Search through all documentation articles, workflows, and videos
+        </DialogDescription>
         {/* Search Input */}
-        <div className="flex items-center border-b border-border/50 px-4 py-3">
+        <div className="flex items-center border-b border-border px-4 py-3">
           <Search className="h-4 w-4 text-muted-foreground mr-3" />
           <Input
             autoFocus
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search for articles, workflows, or videos..."
-            className="flex-1 border-0 bg-transparent text-sm placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0"
+            className="flex-1 border-0 bg-transparent text-sm placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0 outline-none"
             data-testid="search-input"
           />
           {searchQuery && (
@@ -135,8 +138,8 @@ export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPale
                       onOpenChange(false);
                     }}
                     className={cn(
-                      "w-full text-left p-3 rounded-lg transition-colors hover:bg-muted",
-                      index === selectedIndex && "bg-muted"
+                      "w-full text-left p-3 rounded transition-colors hover:bg-gray-50 dark:hover:bg-gray-800",
+                      index === selectedIndex && "bg-gray-50 dark:bg-gray-800"
                     )}
                     data-testid={`search-result-${item.id}`}
                   >
@@ -171,7 +174,7 @@ export function CommandPalette({ open, onOpenChange, onItemSelect }: CommandPale
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-4 py-3 border-t border-border/50 bg-muted/30">
+        <div className="flex items-center justify-between px-4 py-3 border-t border-border bg-gray-50 dark:bg-gray-900">
           <div className="flex items-center space-x-4 text-xs text-muted-foreground">
             <div className="flex items-center space-x-1">
               <kbd className="pointer-events-none inline-flex h-4 select-none items-center gap-1 rounded border bg-background px-1 font-mono text-xs">
