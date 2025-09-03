@@ -59,7 +59,7 @@ export function MainContent({ item, relatedArticles }: MainContentProps) {
               height: 0,
               width: '100%',
               overflow: 'hidden',
-              zIndex: 99999,
+              zIndex: 1,
               boxSizing: 'border-box',
               paddingBottom: 'calc(55.07921715% + 32px)'
             }}>
