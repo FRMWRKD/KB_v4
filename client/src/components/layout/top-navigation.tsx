@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, User, Menu, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { CommandPalette } from '@/components/ui/command-palette';
 import { mainSections, shows } from '@/data/knowledge-base-data';
 
 interface TopNavigationProps {
@@ -9,19 +10,35 @@ interface TopNavigationProps {
   onToggleSidebar: () => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  onItemSelect: (showId: string, itemId: string) => void;
 }
 
 export function TopNavigation({ 
   onShowSelect, 
   onToggleSidebar, 
   searchQuery, 
-  onSearchChange 
+  onSearchChange,
+  onItemSelect
 }: TopNavigationProps) {
   const [showDropdown, setShowDropdown] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
+  // Handle cmd+k shortcut
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen(true);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
-    <nav className="bg-card border-b border-border h-16 flex items-center px-4 fixed top-0 left-0 right-0 z-50">
-      <div className="flex items-center justify-between w-full max-w-screen-2xl mx-auto">
+    <nav className="bg-card border-b border-border h-14 flex items-center px-6 fixed top-0 left-0 right-0 z-50">
+      <div className="flex items-center justify-between w-full max-w-7xl mx-auto">
         {/* Logo and Brand */}
         <div className="flex items-center space-x-3">
           <Button
@@ -42,12 +59,12 @@ export function TopNavigation({
         </div>
 
         {/* Main Navigation */}
-        <div className="hidden md:flex items-center space-x-6">
+        <div className="hidden lg:flex items-center space-x-8">
           {mainSections.slice(0, 3).map((section) => (
             <a
               key={section}
               href="#"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               data-testid={`link-${section.toLowerCase().replace(/\s+/g, '-')}`}
             >
               {section}
@@ -61,15 +78,15 @@ export function TopNavigation({
             onMouseLeave={() => setShowDropdown(false)}
           >
             <button 
-              className="text-foreground font-medium hover:text-primary transition-colors flex items-center space-x-1"
+              className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center space-x-1"
               data-testid="button-youtube-shows-dropdown"
             >
-              <span>YouTube Shows</span>
+              <span>Shows</span>
               <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
               </svg>
             </button>
-            <div className={`dropdown-content absolute top-full left-0 mt-2 w-48 bg-popover border border-border rounded-md shadow-lg py-2 ${showDropdown ? 'opacity-100 transform-none pointer-events-auto' : ''}`}>
+            <div className={`dropdown-content absolute top-full left-0 mt-1 w-44 bg-popover border border-border rounded-lg shadow-lg py-2 ${showDropdown ? 'opacity-100 transform-none pointer-events-auto' : ''}`}>
               {shows.map((show) => (
                 <a
                   key={show.id}
@@ -79,7 +96,7 @@ export function TopNavigation({
                     onShowSelect(show.id);
                     setShowDropdown(false);
                   }}
-                  className="block px-4 py-2 text-sm text-popover-foreground hover:bg-muted transition-colors"
+                  className="block px-3 py-2 text-sm text-popover-foreground hover:bg-muted transition-colors"
                   data-testid={`link-show-${show.id}`}
                 >
                   {show.name}
@@ -92,7 +109,7 @@ export function TopNavigation({
             <a
               key={section}
               href="#"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               data-testid={`link-${section.toLowerCase().replace(/\s+/g, '-')}`}
             >
               {section}
@@ -102,7 +119,7 @@ export function TopNavigation({
 
         {/* Search and User */}
         <div className="flex items-center space-x-3">
-          <div className="relative">
+          <div className="relative hidden">
             <Input
               type="text"
               placeholder="Search docs..."
@@ -114,6 +131,19 @@ export function TopNavigation({
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
           </div>
           <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setCommandPaletteOpen(true)}
+            className="hidden lg:flex items-center space-x-2 text-muted-foreground bg-muted/50 border-border hover:bg-muted"
+            data-testid="button-search-trigger"
+          >
+            <Search className="h-4 w-4" />
+            <span className="text-sm">Search...</span>
+            <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-xs font-medium text-muted-foreground opacity-100">
+              <span className="text-xs">⌘</span>K
+            </kbd>
+          </Button>
+          <Button
             variant="ghost"
             size="sm"
             className="w-8 h-8 bg-muted rounded-full flex items-center justify-center hover:bg-secondary transition-colors p-0"
@@ -123,6 +153,15 @@ export function TopNavigation({
           </Button>
         </div>
       </div>
+      
+      <CommandPalette
+        open={commandPaletteOpen}
+        onOpenChange={setCommandPaletteOpen}
+        onItemSelect={(showId, itemId) => {
+          onShowSelect(showId);
+          onItemSelect(showId, itemId);
+        }}
+      />
     </nav>
   );
 }

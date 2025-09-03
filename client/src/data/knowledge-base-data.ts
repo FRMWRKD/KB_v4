@@ -324,11 +324,11 @@ export const workflowSteps: WorkflowStep[] = [
 ];
 
 export const mainSections = [
-  'Company Foundation',
-  'Team & Operations',
-  'Production Workflows',
+  'Company',
+  'Team',
+  'Production',
   'YouTube Shows',
-  'Tools & Systems',
-  'External Partnerships',
-  'Policies & Procedures'
+  'Tools',
+  'Partners',
+  'Policies'
 ];

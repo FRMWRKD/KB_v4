@@ -47,7 +47,7 @@ export function MainContent({ item, relatedArticles }: MainContentProps) {
 
   return (
     <main className="flex-1 max-w-none">
-      <div className="max-w-4xl mx-auto p-8">
+      <div className="max-w-4xl mx-auto p-6 lg:p-8">
         <ContentHeader item={item} />
 
         {/* Step Counter for workflow content */}

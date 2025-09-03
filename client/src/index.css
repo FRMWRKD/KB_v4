@@ -141,6 +141,16 @@
   content: counter(step-counter);
 }
 
+/* Command Palette Backdrop */
+.command-palette-backdrop {
+  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.dark .command-palette-backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
 @media (max-width: 768px) {
   .sidebar {
     transform: translateX(-100%);

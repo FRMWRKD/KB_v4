@@ -24,9 +24,13 @@ export default function Home() {
         onToggleSidebar={toggleSidebar}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        onItemSelect={(showId, itemId) => {
+          selectShow(showId);
+          selectItem(itemId);
+        }}
       />
 
-      <div className="flex pt-16">
+      <div className="flex pt-14">
         <Sidebar
           show={selectedShow}
           selectedItem={selectedItem}
